@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { homes, site } from "@/content/site";
+import { homes, nav, site } from "@/content/site";
 import { Todo } from "./Todo";
 
 export function Footer() {
@@ -13,27 +13,41 @@ export function Footer() {
             <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a><br />
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
+          <p>
+            Licensed by WA DSHS ·{" "}
+            {site.licenseNumbers ? `License #${site.licenseNumbers}` : <Todo>WA DSHS license number(s)</Todo>}
+          </p>
         </div>
         <div>
           <h2>Our homes</h2>
           <ul>
             {homes.map((h) => (
-              <li key={h.slug}><Link href={`/homes/#${h.slug}`}>{h.name}</Link></li>
+              <li key={h.slug}>
+                <Link href={`/homes/#${h.slug}`}>{h.name}</Link>
+                <br />
+                {h.address ? h.address.join(", ") : <Todo>address</Todo>}
+              </li>
             ))}
           </ul>
         </div>
         <div>
           <h2>Visit</h2>
-          <p>Visiting hours are {site.visitingHours}. Call ahead to schedule a tour.</p>
+          <p>Visiting hours: {site.visitingHours}<br />Tours by appointment</p>
           <ul>
-            <li><Link href="/referrals/">Make a referral</Link></li>
-            <li><Link href="/contact/">Contact us</Link></li>
+            {nav.map((n) => (
+              <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
+            ))}
           </ul>
         </div>
-        <p className="legal">
-          © {new Date().getFullYear()} {site.name}.{" "}
-          {site.licenseNumbers ? `WA DSHS license ${site.licenseNumbers}` : <Todo>WA DSHS license number(s)</Todo>}
-        </p>
+        <div className="legal">
+          <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
+          <span className="text-xs opacity-70 hover:opacity-100">
+            Site by{" "}
+            <a href="https://www.bkwebstudios.com" target="_blank" rel="noopener nofollow" className="underline underline-offset-2">
+              BK Web Studios
+            </a>
+          </span>
+        </div>
       </div>
     </footer>
   );

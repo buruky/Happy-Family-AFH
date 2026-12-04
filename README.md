@@ -31,7 +31,7 @@ Put files in `public/photos/` with these names and they replace the placeholders
 | `hero.jpg` | Home page hero, full width. **Landscape, about 2400px wide, subject on the right third** (text sits on the left) |
 | `<slug>-front.jpg` | Home cards and the Homes page |
 | `<slug>-living.jpg`, `<slug>-bedroom.jpg`, `<slug>-yard.jpg` | That home's carousel on the Homes page (landscape) |
-| `inside-living.jpg`, `inside-kitchen.jpg`, `inside-dining.jpg`, `inside-bedroom.jpg`, `inside-bathroom.jpg`, `inside-yard.jpg` | "Inside our homes" gallery (square crop) |
+| `<slug>-inside-living.jpg`, `-inside-kitchen`, `-inside-dining`, `-inside-bedroom`, `-inside-bathroom`, `-inside-yard` | "Life inside our homes" gallery, one set per home (square crop) |
 | `team-founder.jpg` | Founder story (portrait, arch) |
 | `team-group.jpg` | Care page (landscape) |
 

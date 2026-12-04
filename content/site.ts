@@ -75,13 +75,14 @@ export const photos = {
   hero: "/photos/hero.jpg",
   homeFront: (slug: string) => `/photos/${slug}-front.jpg`,
   homeRoom: (slug: string, room: "living" | "bedroom" | "yard") => `/photos/${slug}-${room}.jpg`,
-  inside: [
-    { src: "/photos/inside-living.jpg", label: "Living room", alt: "Living room with comfortable seating" },
-    { src: "/photos/inside-kitchen.jpg", label: "Kitchen", alt: "Kitchen where meals are cooked each day" },
-    { src: "/photos/inside-dining.jpg", label: "Dining area", alt: "Dining table set for a meal" },
-    { src: "/photos/inside-bedroom.jpg", label: "A resident bedroom", alt: "A resident bedroom" },
-    { src: "/photos/inside-bathroom.jpg", label: "Accessible bathroom", alt: "Accessible bathroom" },
-    { src: "/photos/inside-yard.jpg", label: "Yard or patio", alt: "Yard and patio" },
+  /** "Life inside our homes" gallery: same rooms for every home, one photo set per home slug */
+  inside: (slug: string) => [
+    { src: `/photos/${slug}-inside-living.jpg`, label: "Living room", alt: "Living room with comfortable seating" },
+    { src: `/photos/${slug}-inside-kitchen.jpg`, label: "Kitchen", alt: "Kitchen where meals are cooked each day" },
+    { src: `/photos/${slug}-inside-dining.jpg`, label: "Dining area", alt: "Dining table set for a meal" },
+    { src: `/photos/${slug}-inside-bedroom.jpg`, label: "A resident bedroom", alt: "A resident bedroom" },
+    { src: `/photos/${slug}-inside-bathroom.jpg`, label: "Accessible bathroom", alt: "Accessible bathroom" },
+    { src: `/photos/${slug}-inside-yard.jpg`, label: "Yard or patio", alt: "Yard and patio" },
   ],
   founder: "/photos/team-founder.jpg",
   team: "/photos/team-group.jpg",

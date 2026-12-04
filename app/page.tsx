@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Carousel } from "@/components/Carousel";
+import { HomeGallery } from "@/components/HomeGallery";
 import { HomeList } from "@/components/HomeCard";
 import { ClosingPanel } from "@/components/ClosingPanel";
 import { Photo } from "@/components/Photo";
@@ -21,7 +21,7 @@ export default function HomePage() {
       {/* 1. Welcome: one full-width photo; text sits on a solid brand fade for guaranteed contrast */}
       <section className="hero hero--photo" aria-labelledby="hero-h">
         <div className="hero__media">
-          <Photo src={photos.hero} alt="A caregiver and resident together at one of our homes" label="hero photo: caregiver with a resident, landscape, subject on the right" shape="fill" eager />
+          <Photo src={photos.hero} alt="A bright, comfortable sitting area" label="hero photo: caregiver with a resident, landscape, subject on the right" shape="fill" eager />
         </div>
         <div className="wrap hero__content">
           <div className="hero__text">
@@ -52,14 +52,7 @@ export default function HomePage() {
               <h2 id="inside-h">Life inside our homes</h2>
               <p>Each home is a household, not a facility. Residents share meals and living spaces, with caregivers there day and night. <Todo>adjust once photos are in</Todo></p>
             </div>
-            <Carousel label="Photos inside our homes" itemName="photo" variant="gallery">
-              {photos.inside.map((p) => (
-                <figure key={p.src}>
-                  <Photo src={p.src} alt={p.alt} label={p.label.toLowerCase()} shape="square" />
-                  <figcaption>{p.label}</figcaption>
-                </figure>
-              ))}
-            </Carousel>
+            <HomeGallery />
           </section>
 
           <section className="substep split" aria-labelledby="care-h">

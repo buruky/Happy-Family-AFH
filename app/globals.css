@@ -417,8 +417,13 @@ fieldset.field legend { font-family: var(--font-body); font-size: var(--step-0);
 .site-footer .wrap { display: grid; gap: 2rem; grid-template-columns: 1.4fr 1fr 1fr; }
 .site-footer h2 { font-size: var(--step-1); color: var(--bg); }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
-.site-footer .legal { grid-column: 1 / -1; border-top: 1px solid color-mix(in srgb, var(--bg) 20%, transparent); padding-top: 1.25rem; margin-top: 1rem; }
-@media (max-width: 760px) { .site-footer .wrap { grid-template-columns: 1fr; } }
+.site-footer .legal { grid-column: 1 / -1; border-top: 1px solid color-mix(in srgb, var(--bg) 20%, transparent); padding-top: 1.25rem; margin-top: 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+/* Studio credit: the spec's class names, styled here since this repo has no Tailwind */
+.site-footer .legal .text-xs { font-size: 0.75rem; }
+.site-footer .legal .opacity-70 { opacity: 0.7; transition: opacity 0.2s; }
+.site-footer .legal .opacity-70:hover, .site-footer .legal .opacity-70:focus-within { opacity: 1; }
+.site-footer .legal .underline { text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 760px) { .site-footer .wrap { grid-template-columns: 1fr; } .site-footer .legal { flex-direction: column; } }
 
 /* ---------- Page flow: regions, steps and bridges ----------
    region   = one step of the page journey (one background, one idea)
@@ -576,6 +581,7 @@ fieldset.field legend { font-family: var(--font-body); font-size: var(--step-0);
   -webkit-mask: var(--icon-check) center / contain no-repeat; mask: var(--icon-check) center / contain no-repeat;
 }
 .chip-option input:disabled + span { opacity: 0.5; }
+.gallery-switch { margin-bottom: 1.5rem; }
 
 /* ---------- Inner page intro (shared by Homes, Care, Contact) ---------- */
 .page-intro { padding-block: calc(var(--header-space) + clamp(2.5rem, 6vw, 4.5rem)) clamp(1rem, 3vw, 2rem); }
